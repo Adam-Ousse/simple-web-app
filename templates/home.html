@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <div class="container">
+        <h1 class="hero-title fade-in">Make Pluto Great Again</h1>
+        <p class="hero-subtitle slide-in">Plateforme ouverte d'astrophysique pour l'analyse des courbes de lumière</p>
+        <p class="hero-description slide-in" style="color: var(--beige-medium); font-size: 1.1rem; max-width: 800px; margin: 0 auto 2rem; animation-delay: 0.2s;">
+            Détection de transits et exploration collaborative des exoplanètes et objets transneptuniens
+        </p>
+        <div class="hero-buttons" style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 3rem;">
+            <a href="#mission" class="btn btn-primary">Commencer l'analyse</a>
+            <a href="{{ url_for('fun_facts') }}" class="btn btn-secondary" style="background: transparent; border: 2px solid var(--primary-color); color: var(--beige-light);">En savoir plus</a>
+        </div>
+        <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; max-width: 600px; margin: 0 auto;">
+            <div class="stat-item" style="text-align: center;">
+                <div class="stat-number" style="font-size: 3rem; font-weight: bold; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">5000+</div>
+                <div class="stat-label" style="color: var(--beige-medium); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">Exoplanètes</div>
+            </div>
+            <div class="stat-item" style="text-align: center;">
+                <div class="stat-number" style="font-size: 3rem; font-weight: bold; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">95%</div>
+                <div class="stat-label" style="color: var(--beige-medium); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">Précision</div>
+            </div>
+        </div>
+        <div class="hero-logo">
+            <img src="{{ url_for('static', filename='images/MPGA.png') }}" 
+                 onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/MPGA.svg') }}'"
+                 alt="MPGA Logo" class="floating">
+        </div>
+    </div>
+</div>
+
+<section class="section" id="mission">
+    <div class="container">
+        <div class="card slide-up">
+            <h2>Notre Mission</h2>
+            <p>
+                Pluto symbolise la curiosité humaine: déclassé, redéfini, mais toujours un laboratoire naturel 
+                pour comprendre la formation des mondes glacés. Nous construisons une plateforme ouverte pour 
+                explorer les exoplanètes et les objets lointains tout en démocratisant l'analyse des courbes de lumière.
+            </p>
+            <ul style="list-style: none; padding: 0; margin-top: 1.5rem;">
+                <li style="padding: 0.5rem 0; color: var(--beige-medium);">✨ Réhabiliter l'importance scientifique de Pluto et des objets transneptuniens</li>
+                <li style="padding: 0.5rem 0; color: var(--beige-medium);">🚀 Accélérer la détection des exoplanètes via pipelines ouverts et reproductibles</li>
+                <li style="padding: 0.5rem 0; color: var(--beige-medium);">🌍 Créer un pont entre recherche, éducation et exploration citoyenne</li>
+            </ul>
+        </div>
+
+        <div class="grid">
+            <div class="card slide-up" style="animation-delay: 0.1s;">
+                <div class="card-icon">🛰️</div>
+                <h3>Kepler - 530k+ Courbes</h3>
+                <p>
+                    Kepler is one of the more well-known transit-method satellites, providing rich historical 
+                    data for nearly a decade. These light curves offer deep insights into planetary transits.
+                </p>
+            </div>
+
+            <div class="card slide-up" style="animation-delay: 0.2s;">
+                <div class="card-icon">🔭</div>
+                <h3>K2 - 400k+ Courbes</h3>
+                <p>
+                    K2 utilized the same hardware as Kepler but maintained targeted campaigns after Kepler's 
+                    retirement, providing diverse observational data across different stellar populations.
+                </p>
+            </div>
+
+            <div class="card slide-up" style="animation-delay: 0.3s;">
+                <div class="card-icon">🌟</div>
+                <h3>TESS - 1.2M+ Courbes</h3>
+                <p>
+                    The Transiting Exoplanet Survey Satellite (TESS) provides near-total sky coverage, 
+                    monitoring millions of stars for planetary transits with unprecedented scale.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-dark">
+    <div class="container">
+        <h2 class="section-title">Méthode de Transit</h2>
+        <div class="card slide-up">
+            <p>
+                La méthode du transit observe la baisse périodique de luminosité d'une étoile lorsqu'une planète 
+                passe devant elle. En extrayant et en débruitant les courbes de lumière (données photométriques), 
+                nous identifions ces signatures faibles à l'aide de filtrage, de normalisation et de modèles d'apprentissage.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; margin-top: 2rem; text-align: center;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--primary-color);">95.2%</div>
+                    <div style="color: var(--beige-medium); text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem;">Précision</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--secondary-color);">&lt;30s</div>
+                    <div style="color: var(--beige-medium); text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem;">Temps</div>
+                </div>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; font-style: italic; opacity: 0.8;">
+                Les métriques affichées sont indicatives et dépendront du jeu de données et des paramètres d'analyse.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-item fade-in" style="animation-delay: 0.1s;">
+                <h4>📊 Analyse & Data Science</h4>
+                <p>Courbes de lumière, preprocessing et modèles ML pour détection automatique</p>
+            </div>
+            <div class="feature-item fade-in" style="animation-delay: 0.2s;">
+                <h4>🎯 Pipeline Reproductible</h4>
+                <p>Architecture ouverte avec FastAPI, normalisation et filtrage avancé</p>
+            </div>
+            <div class="feature-item fade-in" style="animation-delay: 0.3s;">
+                <h4>💻 Interface Interactive</h4>
+                <p>Visualisation 3D, exploration collaborative et upload de données</p>
+            </div>
+            <div class="feature-item fade-in" style="animation-delay: 0.4s;">
+                <h4>☁️ Déploiement Cloud</h4>
+                <p>Scalable deployment sur Google Cloud Run pour accessibilité mondiale</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Rejoignez l'Exploration</h2>
+            <p>Soyez partie prenante de la prochaine génération de découvertes exoplanétaires</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Nous Contacter</a>
+                <a href="{{ url_for('fun_facts') }}" class="btn" style="background: transparent; border: 2px solid var(--primary-color); color: var(--beige-light);">Faits Fascinants</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
